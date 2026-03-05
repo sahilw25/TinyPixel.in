@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Study + PPT + Time Selector</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* -------- HEADER -------- */
+    .header {
+      width: 100%;
+      padding: 50px 0px;
+      background: linear-gradient(135deg, #B3F9FF, #FFF7C2);
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      color: #222;
+      text-align: left;
+    }
+    .header-content {
+      max-width: 1000px;
+      margin: auto;
+    }
+    .header h2 { font-size: 28px; margin-top: 10px; }
+
+    .highlight {
+      background: #FFD84D;
+      border-radius: 50%;
+      padding: 4px 10px;
+      margin-right: 5px;
+    }
+
+    /* -------- MIDDLE -------- */
+    .middle-section {
+      position: relative;
+      max-width: 1000px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .middle-image {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      z-index: 1;
+    }
+
+    /* -------- CTA BUTTON -------- */
+    .cta-button {
+      margin: 50px auto 20px auto;
+      padding: 16px 50px;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #005cff, #00ff99);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 25px rgba(0, 150, 255, 0.6);
+      animation: pulse 2s infinite;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-button span.circle {
+      width: 20px;
+      height: 20px;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 150, 255, 0.6);}
+      50% { transform: scale(1.08); box-shadow: 0 0 35px rgba(0, 255, 180, 0.7);}
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 150, 255, 0.6);}
+    }
+
+    /* -------- TIME SLOT SECTION -------- */
+    .time-slot-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.7s ease;
+    }
+    .time-slot-section.open {
+      max-height: 1000px; /* enough to show all */
+    }
+
+    .wrap { display: grid; gap: 16px; place-items: center; padding: 20px; }
+    .tabs { display: flex; gap: 12px; justify-content: center; }
+    .tabs button {
+      appearance: none; border: 0; padding: 10px 16px; border-radius: 14px;
+      font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tabs button:hover { transform: scale(1.08); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+    .tabs button[data-mode="morning"]{ background:#FFEEC2; }
+    .tabs button[data-mode="evening"]{ background:#3daad9; color:#fff; }
+    .tabs button[data-mode="night"]  { background:#354ab5; color:#fff; }
+    svg { width: 320px; height: 320px; display:block; }
+    .centerText{ font-weight:600; fill:#111; text-anchor:middle; }
+    .dateText  { font-size:16px; fill:#242424; font-weight:500; }
+    .timeText  { font-size:26px; font-weight:700; }
+    .hour      { font-size:15px; font-weight:700; fill:#1a1a1a; }
+    .dot       { fill:#111; opacity:.8; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <h5>Case Study</h5>
+      <h2><span class="highlight">A</span>New Spin on Booking: The Circular Time Slot Selector</h2>
+    </div>
+  </div>
+
+  <!-- MIDDLE -->
+  <div class="middle-section">
+    <img src="Group 4.png" alt="Time Slot Selector" class="middle-image">
+  </div>
+
+  <!-- CTA -->
+  <button class="cta-button" id="tryBtn">
+    TRY IT <span class="circle"></span>
+  </button>
+
+  <!-- TIME SLOT SELECTOR (HIDDEN INITIALLY) -->
+  <div class="time-slot-section" id="timeSlot">
+    <div class="wrap">
+      <div class="tabs">
+        <button data-mode="morning">Morning</button>
+        <button data-mode="evening">Evening</button>
+        <button data-mode="night">Night</button>
+      </div>
+
+      <!-- Your SVG clock copied here -->
+      <svg id="clock" viewBox="0 0 320 320" aria-label="time selector">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"  stop-color="#68B1FF"/>
+            <stop offset="55%" stop-color="#68FAFF"/>
+            <stop offset="100%" stop-color="#40BCFF"/>
+          </linearGradient>
+          <mask id="hole">
+            <rect x="0" y="0" width="320" height="320" fill="white"/>
+            <circle cx="160" cy="160" r="94" fill="black"/>
+          </mask>
+        </defs>
+        <g mask="url(#hole)">
+          <circle cx="160" cy="160" r="118" fill="none" stroke="url(#bgGrad)" stroke-width="40" />
+        </g>
+        <path id="rangeArc" fill="none" stroke="#3daad9" stroke-width="40" stroke-linecap="round"/>
+        <path id="selector" fill="none" stroke="#FFB03A" stroke-width="35" stroke-linecap="round" />
+        <g id="labels"></g>
+        <g class="centerText">
+          <text x="160" y="148" class="dateText">Jul <tspan font-weight="800">17</tspan> Thu</text>
+          <text id="timeText" x="160" y="176" class="timeText">6-7</text>
+          <text x="160" y="120" font-size="22">⚽</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Toggle show/hide time slot selector
+    const tryBtn = document.getElementById("tryBtn");
+    const timeSlot = document.getElementById("timeSlot");
+    tryBtn.addEventListener("click", () => {
+      timeSlot.classList.toggle("open");
+      timeSlot.scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* --- Minimal Init Logic for SVG Clock (copy your JS functions here) --- */
+    const cx=160, cy=160, R=118;
+    function rad(d){return d*Math.PI/180;}
+    function polar(r,a){const ang=rad(a);return[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}
+    function arcPath(r,a0,a1){
+      let s=a0,e=a1;if(e<=s)e+=360;
+      const large=(e-s)>180?1:0;
+      const[x0,y0]=polar(r,s),[x1,y1]=polar(r,e);
+      return `M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`;
+    }
+    function angleForHour(h){return(h%12)*30-90;}
+
+    const modes={morning:{startH:6,endH:12,arcColor:"#FFE39B",selector:"#FFB03A"},
+                 evening:{startH:12,endH:18,arcColor:"#4FC3F7",selector:"#FFC73A"},
+                 night:{startH:18,endH:24,arcColor:"#3A48AF",selector:"#7A7BFF"}};
+
+    const rangeArc=document.getElementById("rangeArc");
+    const selector=document.getElementById("selector");
+    const labelsG=document.getElementById("labels");
+    const timeText=document.getElementById("timeText");
+    const tabBtns=document.querySelectorAll(".tabs button");
+
+    let modeName="morning"; let mode=modes[modeName]; let selHour=mode.startH;
+
+    function drawLabels(){
+      labelsG.innerHTML="";
+      for(let h=1;h<=12;h++){
+        const ang=angleForHour(h);const[tx,ty]=polar(R,ang);
+        if(modeName==="morning"&&h>=6&&h<=12){
+          const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+          t.setAttribute("x",tx);t.setAttribute("y",ty+5);
+          t.setAttribute("class","hour");t.setAttribute("text-anchor","middle");t.textContent=h;
+          labelsG.appendChild(t);
+        }
+      }
+    }
+    function drawRange(){
+      const s=angleForHour(mode.startH);const e=angleForHour(mode.endH);
+      rangeArc.setAttribute("d",arcPath(R,s,e));rangeArc.setAttribute("stroke",mode.arcColor);
+    }
+    function drawSelector(){
+      const startA=angleForHour(selHour);const endA=startA+30;
+      selector.setAttribute("d",arcPath(R,startA,endA));selector.setAttribute("stroke",mode.selector);
+      timeText.textContent=`${selHour}-${selHour+1}`;
+    }
+    function setMode(name){modeName=name;mode=modes[name];selHour=mode.startH;drawLabels();drawRange();drawSelector();}
+    tabBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+    setMode("morning");
+  </script>
+</body>
+</html>

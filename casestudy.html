@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study Landing</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* -------- TOP HEADER -------- */
+    .header {
+      width: 100%;
+      padding: 50px 0px;
+      background: linear-gradient(135deg, #B3F9FF, #FFF7C2);
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      color: #222;
+      text-align: left;
+      margin-left: 10%;
+      margin-right: 10%;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: auto;
+      margin-left: 10%;
+      margin-right: 10%;
+    }
+
+    .header h5 {
+      font-size: 14px;
+      font-weight: 400;
+      margin: 0;
+      color: #333;
+    }
+
+    .header h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .highlight {
+      background: #FFD84D;
+      border-radius: 50%;
+      padding: 4px 10px;
+      margin-right: 5px;
+    }
+
+    /* -------- MIDDLE SECTION -------- */
+    .middle-section {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Circles inside middle-section */
+    .background-circle,
+    .background-circle-2,
+    .background-circle-3,
+    .background-circle-4 {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1; /* ensures behind image */
+    }
+
+    .background-circle {
+      width: 80vw;
+      height: 80vw;
+      background: radial-gradient(circle, rgba(180,200,230,0.9) 0%, rgba(220,230,250,0.7) 60%, transparent 80%);
+    }
+
+    .background-circle-2 {
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(187, 202, 224, 0.2) 0%, rgba(220,230,250,0.9) 90%, transparent 80%);
+    }
+
+    .background-circle-3 {
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(182, 200, 228, 0.9) 0%, rgba(220,230,250,0.7) 90%, transparent 80%);
+    }
+
+    .background-circle-4 {
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(132, 174, 241, 0.9) 0%, rgba(220,230,250,0.7) 90%, transparent 80%);
+    }
+
+    .middle-image {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      z-index: 1;
+    }
+
+    /* -------- BUTTON -------- */
+    .cta-button {
+      margin: 50px auto 60px auto;
+      padding: 16px 50px;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #005cff, #00ff99);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 25px rgba(0, 150, 255, 0.6);
+      animation: pulse 2s infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-button span.circle {
+      width: 20px;
+      height: 20px;
+      border: 3px solid white;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 150, 255, 0.6);}
+      50% { transform: scale(1.08); box-shadow: 0 0 35px rgba(0, 255, 180, 0.7);}
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 150, 255, 0.6);}
+    }
+
+    /* -------- RESPONSIVE -------- */
+    @media (max-width: 768px) {
+      .header h2 {
+        font-size: 22px;
+      }
+      .middle-image {
+        width: 90%;
+        max-width: 500px;
+      }
+      .cta-button {
+        font-size: 16px;
+        padding: 14px 40px;
+      }
+      .header-content {
+      margin-left: 10%;
+      margin-right: 10%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <h5>Case Study</h5>
+      <h2><span class="highlight">A</span>New Spin on Booking: The Circular Time Slot Selector</h2>
+    </div>
+  </div>
+
+  <!-- MIDDLE SECTION -->
+  <div class="middle-section">
+    <!-- Circles as background -->
+    <div class="background-circle"></div>
+    <div class="background-circle-2"></div>
+    <div class="background-circle-3"></div>
+    <div class="background-circle-4"></div>
+
+    <!-- Image -->
+    <img src="Group 4.png" alt="Time Slot Selector" class="middle-image">
+  </div>
+
+  <!-- CTA BUTTON -->
+  <button class="cta-button">
+    TRY IT <span class="circle"></span>
+  </button>
+
+</body>
+</html>
+

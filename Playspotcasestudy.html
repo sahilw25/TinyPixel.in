@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>tinypixel</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
+  />
+
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+  <!-- Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Josefin Sans", sans-serif;
+      background: #fdfcf9;
+      color: #000;
+      line-height: 1.4;
+    }
+
+    
+
+    /* --- Section: Hero with logo --- */
+.hero {
+  position: relative;
+  height: 500px;
+  /* width: 100%; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./images/Gemini_Generated_Image_b9r14ub9r14ub9r1\ 1.png') no-repeat center/cover;
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    #D3DCE1 0%,
+    #D3DCE1 81%,
+    #D9D9D9 100%
+  );
+  z-index: 2;
+  opacity: 0.80;
+}
+
+.hero img,
+.hero p {
+  position: relative;
+  z-index: 3;
+}
+
+.hero img {
+  max-width: 240px;
+  width: 70%;
+}
+
+.hero p {
+  margin-top: 12px;
+  font-size: 18px;
+  color: #000;
+}
+
+/* --- Responsive scaling --- */
+@media (min-width: 768px) {
+  .hero img {
+    max-width: 320px;
+  }
+  .hero p {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero img {
+    max-width: 420px;
+  }
+  .hero p {
+    font-size: 26px;
+  }
+}
+
+    /* --- Section wrapper --- */
+    .section {
+      padding: 60px 10%;
+    }
+
+    /* --- Project Summary --- */
+   .project-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem; /* 40px */
+  max-width: 1200px;
+  width: 80%;
+  margin: 100px auto;
+  padding: 0 40px;
+  font-family: "Josefin Sans", sans-serif;
+  margin-left: 150px;
+  margin-right: 150px;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+.summary-left h2 {
+  font-size: 2.5rem;  /* 40px */
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.summary-left p, .summary-right p {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  color: #737373;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.summary-left p {
+  max-width: 400px;
+}
+
+.summary-right {
+  text-align: left;
+}
+
+.summary-right p {
+  margin: 12px 0;
+  line-height: 60px;
+}
+
+.summary-right strong {
+  font-weight: 600;
+  color: #000;
+}
+
+/* Responsive for tablets and below */
+@media (max-width: 1200px) {
+  .project-summary {
+    margin-left: 40px;
+    margin-right: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 40px 0;
+    padding: 0 10px;
+  }
+  .summary-left, .summary-right {
+    width: 100%;
+    max-width: 100%;
+  }
+  .summary-left h2, .summary-left p, .summary-right p {
+    text-align: left;
+  }
+}
+
+ /* --- Typography & Colour --- */
+.section {
+  padding: 40px;
+}
+
+.section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.typo-colour-wrapper {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap; /* allows wrapping */
+}
+
+/* Typography Card (square) */
+.typo-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: -8px 8px 31px rgba(0,0,0,0.2);
+  width: 350px;
+  height: 350px; /* square */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.typo-card h1 {
+  font-size: 80px;
+  margin: 10px 0;
+}
+
+.typo-card p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* Colour Card (rectangle) */
+.colour-card {
+  background: #e8fafa;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: -8px 8px 31px rgba(0,0,0,0.2);
+  width: 600px;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Row height controls (still adjustable manually) */
+.row-1 { height: 80px; }
+.row-2 { height: 55px; }
+.row-3 { height: 50px; }
+.row-4 { height: 40px; }
+.row-5 { height: 40px; }
+
+.colour {
+  flex: 1;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+}
+
+/* --- Icons grid --- */
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  justify-items: center;
+  margin-top: 40px;
+}
+
+.icons-grid img {
+  width: 48px;
+  height: 48px;
+}
+
+/* --- Responsive Styles --- */
+@media (max-width: 992px) {
+  .typo-colour-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .colour-card {
+    width: 90%;
+    height: auto; /* allow height to expand naturally */
+  }
+}
+
+@media (max-width: 768px) {
+  .icons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .typo-card {
+    width: 90%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .icons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .colour-card,
+  .typo-card {
+    width: 100%;
+    padding: 20px;
+  }
+  .row-1, .row-2, .row-3, .row-4, .row-5 {
+    height: auto; /* let rows shrink naturally on mobile */
+  }
+}
+
+
+    /* --- UI Screens --- */
+    h2.section-title {
+      font-size: 32px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 60px;
+      margin-top: 90px;
+    }
+
+    .ui-section {
+      position: relative;
+      margin-bottom: 120px;
+    }
+
+    .content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .content img {
+      max-width: 320px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .text-block {
+      max-width: 500px;
+    }
+
+    .text-block h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .text-block p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* Overlapping images (Details Page) */
+    .overlap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .overlap img:first-child {
+      position: relative;
+      z-index: 2;
+    }
+
+    .overlap img:last-child {
+      position: absolute;
+      top: 30px;
+      left: -250px;
+      z-index: 1;
+      width: 90%;
+    }
+
+    /* Three stacked booking images */
+    .booking-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .booking-images img {
+      width: 200px;
+    }
+
+    .booking-images img:nth-child(2) {
+      transform: scale(1.1);
+      z-index: 2;
+    }
+
+    /* Billing 3 images side by side */
+    .billing-images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .billing-images img {
+      width: 220px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    /* Annotation dotted lines */
+    .annotations {
+      margin-top: 50px;
+    }
+
+    .annotations p {
+      font-size: 15px;
+      border-left: 2px dotted #333;
+      padding-left: 12px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    /* Connector line placeholder */
+    .connector {
+      width: 2px;
+      height: 60px;
+      background: #ccc;
+      margin: 40px auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .text-block {
+        max-width: 100%;
+      }
+      .overlap img:last-child {
+        display: none;
+      }
+      .booking-images, .billing-images {
+        flex-direction: column;
+      }
+    }
+
+    .Explore-btn {
+  background-color: #ff9100;
+  color: #fff;
+  padding: 0.9rem 1.6rem;         /* Reduced height */
+  border: none;                 /* Removed border */
+  border-radius: 999px;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.Explore-btn:hover {
+  background-color: #e87f00;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar Starts -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container-fluid px-4">
+
+      <!-- Logo -->
+      <div class="logo">
+        <!-- Your SVG Logo -->
+        <!-- <svg width="30" height="50" viewBox="0 0 1236 1920" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
+        <img src="images/Logo final.svg" alt="">
+      </div>
+
+      <!-- Hamburger Icon -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links d-none d-md-flex mx-auto">
+        <ul class="navbar-nav gap-4" style="font-size: 1.1rem">
+          <li class="nav-item">
+            <a href="./index.html" class="nav-link active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="./Pages/portfolio.html" class="nav-link">Portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a href="./casestudyandPPT.html" class="nav-link">Case Studies</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Desktop Contact Button -->
+      <a href="./Pages/contact.html" class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</a>
+      <!-- <button class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</button> -->
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="./index.html" class="nav-link active">Home</a>
+      <a href="./Pages/portfolio.html">Portfolio</a>
+      <a href="#">Case Studies</a>
+      <a href="./Pages/contact.html">Contact</a>
+    </div>
+  </nav>
+  <!-- Navbar Ends -->
+
+
+  <!-- Hero Section -->
+<section class="hero">
+  <img src="./images/Playspot logo.png" alt="PlaySpot Logo">
+  <p>Browse · Book · Play</p>
+</section>
+
+
+  <!-- Project Summary -->
+  <section class="project-summary">
+  <div class="summary-left">
+    <h2>Project Summary</h2>
+    <p>Brand Identity & Ux-UI design for a Web app that helps people to book venues at ease.</p>
+  </div>
+
+  <div class="summary-right">
+    <p><strong>Role :</strong> UX Designer / Researcher</p>
+    <p><strong>Project Type :</strong> Personal project</p>
+    <p><strong>Tools :</strong> Figma</p>
+    <p><strong>Duration :</strong> 125 hrs</p>
+  </div>
+</section>
+
+
+  <!-- Typography & Colour -->
+ <section class="section">
+  <h2>Typography & Colour</h2>
+  <div class="typo-colour-wrapper">
+    
+    <!-- Typography Card -->
+    <div class="typo-card">
+      <h3>Montserrat</h3>
+      <h1>Aa</h1>
+      <p>SemiBold · Medium · Regular</p>
+    </div>
+
+    <!-- Colour Palette Card -->
+    <div class="colour-card">
+      <!-- Row 1 -->
+      <div class="row row-1">
+        <div class="colour" style="background:#D9D9D9">#D9D9D9</div>
+      </div>
+      <!-- Row 2 -->
+      <div class="row row-2">
+        <div class="colour" style="background:#F5F5F5">#F5F5F5</div>
+        <div class="colour" style="background:#191919; color:#fff">#191919</div>
+        <div class="colour" style="background:#92CAFF">#92CAFF</div>
+        <div class="colour" style="background:#349CFF">#349CFF</div>
+      </div>
+      <!-- Row 3 -->
+      <div class="row row-3">
+        <div class="colour" style="background:#DE7921">#DE7921</div>
+        <div class="colour" style="background:#00C306">#00C306</div>
+        <div class="colour" style="background:#E6E6E6">#E6E6E6</div>
+        <div class="colour" style="background:#8D8D8D">#8D8D8D</div>
+        <div class="colour" style="background:#A6CEE5">#A6CEE5</div>
+      </div>
+      <!-- Row 4 -->
+      <div class="row row-4">
+        <div class="colour" style="background:linear-gradient(to right,#FFE5B4,#FFF9C4)">#FFE5B4 → #FFF9C4</div>
+        <div class="colour" style="background:linear-gradient(to right,#4FC3F7,#80DEEA)">#4FC3F7 → #80DEEA</div>
+        <div class="colour" style="background:linear-gradient(to right,#3F51B5,#1A237E); color:#fff">#3F51B5 → #1A237E</div>
+      </div>
+      <!-- Row 5 -->
+      <div class="row row-5">
+        <div class="colour" style="background:#FFE500">#FFE500</div>
+        <div class="colour" style="background:#787AFF">#787AFF</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+  <!-- Icons -->
+  <section class="section">
+    <h2>Icons</h2>
+    <div class="icons-grid">
+      <img src="./images/Football.png" alt="icon">
+      <img src="./images/badminton.png" alt="icon">
+      <img src="./images/basketball.png" alt="icon">
+      <img src="./images/mdi_cricket.png" alt="icon">
+      <img src="./images/mdi_tennis.png" alt="icon">
+      <img src="./images/mdi_squash.png" alt="icon">
+      <img src="./images/volleyball.png" alt="icon">
+      <img src="./images/chess.png" alt="icon">
+      <img src="./images/billiards.png" alt="icon">
+      <img src="./images/carbon_cafe.png" alt="icon">
+      <img src="./images/toilet-paper.png" alt="icon">
+      <img src="./images/location-filled.png" alt="icon">
+      <img src="./images/giftcard.png" alt="icon">
+      <img src="./images/credit-card.png" alt="icon">
+      <img src="./images/cash-on-delivery.png" alt="icon">
+    </div>
+  </section>
+
+  <!-- UI Screens -->
+  <h2 class="section-title" style="color: #000;">UI Screens</h2>
+
+  <!-- Landing Screen -->
+  <div class="ui-section">
+    <div class="content">
+      <img src="./images/Landinging screen.png" alt="Landing Screen">
+      <div class="text-block">
+        <h3>Landing Screen</h3>
+        <p>
+          The landing screen displays categories of sports venues, filters, recently booked venues, recommended venues, and nearby venues based on the user’s location. Users can allow location access or enter it manually to get personalized results.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- Details Page -->
+  <div class="ui-section">
+    <div class="content">
+      <div class="overlap">
+        <img src="./images/Details page (2).png" alt="Details Main">
+        <img src="./images/Details on phone.png" alt="Details BG">
+      </div>
+      <div class="text-block">
+        <h3>Details Page</h3>
+        <p>The details page provides key information at a glance, including venue images, ratings, reviews, availability status, and price per hour.</p>
+        <div class="annotations">
+          <p>The map shows the venue’s location, with options to get directions or call the venue directly.</p>
+          <p>This section highlights the sports available at the venue, helping users quickly see if it matches their interests and needs.</p>
+          <p>This section shows the facilities available at the venue, helping users understand what amenities they can expect before booking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- Booking Page -->
+  <div class="ui-section">
+    <div class="booking-images">
+      <img src="./images/SS evening.png" alt="Booking Left">
+      <img src="./images/Slot selector morning.png" alt="Booking Main">
+      <img src="./images/SS night.png" alt="Booking Right">
+    </div>
+    <div class="text-block" style="text-align:center; margin:auto; margin-top:50px;">
+      <h3>Booking Page</h3>
+      <p>
+        The booking page lets users select their preferred sport at the chosen venue, pick a date, choose from available time slots, and confirm their booking.  
+        I redesigned date and time slot selector to make booking simpler and more intuitive.
+      </p>
+      <button class="Explore-btn" onclick="window.location.href='./casestudyandPPT.html'">Explore the full case study</button>
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <!-- Billing Page -->
+  <div class="ui-section">
+    <div class="billing-images">
+      <img src="./images/billing.png" alt="Billing 1">
+      <img src="./images/payment.png" alt="Billing 2">
+      <img src="./images/Booking confirmation 1.png" alt="Billing 3">
+    </div>
+    <div class="text-block" style="text-align:center; margin:auto;">
+      <h3>Billing Payment and Confirmation</h3>
+      <p>
+        Users can review their booking details, select a payment method, and confirm the booking. Once the payment is completed, a big confirmation tick with a unique code is displayed, ensuring the slot is successfully booked and ready for check-in.
+      </p>
+    </div>
+  </div>
+
+
+</body>
+</html>

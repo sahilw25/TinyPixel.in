@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;600;700&display=swap');
+
+:root {
+  --Blue: hsl(223, 87%, 63%);
+  --Pale-Blue: hsl(223, 100%, 88%);
+  --Light-Red: hsl(354, 100%, 66%);
+  --Gray: hsl(0, 0%, 59%);
+  --Very-Dark-Blue: hsl(209, 33%, 12%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--Very-Dark-Blue);
+  -webkit-font-smoothing: antialiased;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
+  gap: 48px;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Ensure that body and html don't have any margins or padding */
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Sticky ribbon at the top of the page */
+.construction-ribbon {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 9999; /* Ensures it stays on top */
+  background-color: transparent; /* Ensures no background */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Optional: adds shadow for better visibility */
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove extra space around the lottie animation */
+.construction-ribbon lottie-player {
+  width: 100%; /* Full width of the screen */
+  height: 40px; /* Set a consistent height for desktop */
+  display: block; /* Remove any space under the animation */
+  margin: 0; /* Remove any margin */
+  padding: 0; /* Remove any padding */
+}
+
+
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 960px;
+  text-align: center;
+}
+
+.logo_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+article h1 {
+  font-size: 1.6rem;
+  color: var(--Very-Dark-Blue);
+}
+
+article h1 span {
+  color: var(--Gray);
+  font-weight: 300;
+}
+
+/* FOOTER STYLES */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.containerIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: var(--Gray);
+}
+
+.icon {
+  display: flex;
+  gap: 12px;
+}
+
+.icon a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--Pale-Blue);
+  color: var(--Blue);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.icon a:hover,
+.icon a:focus {
+  background-color: var(--Blue);
+  color: white;
+  border: none;
+}
+
+.icon li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  color: black;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+.logo_container lottie-player {
+  width: 350px;
+  height: 300px;
+}
+
+/* Responsive tweaks */
+@media screen and (min-width: 600px) {
+  article h1 {
+    font-size: 2.5rem;
+  }
+
+  body {
+    padding: 0px;
+    gap: 0px;
+  }
+}
+
+@media (min-width: 600px) {
+  .logo_container lottie-player {
+    width: 600px;
+    height: 300px;
+  }
+}
+
+/* On smaller screens (mobile) */
+@media (max-width: 600px) {
+  .construction-ribbon lottie-player {
+    height: 20px; /* Adjust height for mobile if needed */
+  }
+}
+
+

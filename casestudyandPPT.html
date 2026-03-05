@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Study + PPT</title>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tinypixel</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/timecasestudt.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
+  />
+
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+  <!-- Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<!-- EmailJS -->
+  <script type="module">
+  import * as emailjs from 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+
+  window.emailjs = emailjs;
+</script>
+</head>
+<body>
+  <!-- Navbar Starts -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container-fluid px-4">
+
+      <!-- Logo -->
+      <div class="logo">
+        <!-- Your SVG Logo -->
+        <!-- <svg width="30" height="50" viewBox="0 0 1236 1920" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
+        <img src="images/Logo final.svg" alt="">
+      </div>
+
+      <!-- Hamburger Icon -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links d-none d-md-flex mx-auto">
+        <ul class="navbar-nav gap-4" style="font-size: 1.1rem">
+          <li class="nav-item">
+            <a href="./index.html" class="nav-link active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="Pages/portfolio.html" class="nav-link">Portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a href="./Pages/Casestudy.html" class="nav-link">Case Studies</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Desktop Contact Button -->
+      <a href="./Pages/contact.html" class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</a>
+      <!-- <button class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</button> -->
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="./index.html" class="nav-link active">Home</a>
+      <a href="./Pages/portfolio.html">Portfolio</a>
+      <a href="./Pages/Casestudy.html">Case Studies</a>
+      <a href="./Pages/contact.html">Contact</a>
+    </div>
+  </nav>
+  <!-- Navbar Ends -->
+
+
+  <!-- TOP HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <h5>Case Study</h5>
+      <h2><span class="highlight">A</span>New Spin on Booking: The Circular Time Slot Selector</h2>
+    </div>
+  </div>
+
+  <!-- MIDDLE SECTION -->
+  <div class="middle-section">
+    <div class="background-circle"></div>
+    <div class="background-circle-2"></div>
+    <div class="background-circle-3"></div>
+    <div class="background-circle-4"></div>
+    <img src="Group 4.png" alt="Time Slot Selector" class="middle-image">
+  </div>
+
+  <!-- CTA BUTTON -->
+   
+  <button class="cta-button" id="tryBtn">
+    TRY IT <span class="circle"></span>
+  </button>
+<div class="time-slot-section" id="timeSlot">
+  <div class="wrap">
+  <div class="tabs">
+    <button data-mode="morning">Morning</button>
+    <button data-mode="evening">Evening</button>
+    <button data-mode="night">Night</button>
+  </div>
+
+  <!-- PURE SVG -->
+  <svg id="clock" viewBox="0 0 320 320" aria-label="time selector">
+    <defs>
+      <!-- background donut gradient -->
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"  stop-color="#68B1FF"/>
+        <stop offset="55%" stop-color="#68FAFF"/>
+        <stop offset="100%" stop-color="#40BCFF"/>
+      </linearGradient>
+      <!-- soft white mask to hollow out donut -->
+      <mask id="hole">
+        <rect x="0" y="0" width="320" height="320" fill="white"/>
+        <circle cx="160" cy="160" r="94" fill="black"/>
+      </mask>
+    </defs>
+
+    <!-- 1) back-most gradient donut -->
+    <g mask="url(#hole)">
+      <circle cx="160" cy="160" r="118" fill="none" stroke="url(#bgGrad)" stroke-width="40" />
+    </g>
+
+    <!-- 2) dynamic arc (under selector) -->
+    <path id="rangeArc" fill="none" stroke="#3daad9" stroke-width="40" stroke-linecap="round"/>
+
+    <!-- 3) selector (orange pill) -->
+    <path id="selector" fill="none" stroke="#FFB03A" stroke-width="35" stroke-linecap="round" />
+
+    <!-- hour labels & dots go here -->
+    <g id="labels"></g>
+
+    <!-- center info -->
+    <g class="centerText">
+      <text x="160" y="148" class="dateText">Jul <tspan font-weight="800">17</tspan> Thu</text>
+      <text id="timeText" x="160" y="176" class="timeText">6-7</text>
+      <text x="160" y="120" font-size="22">⚽</text>
+    </g>
+  </svg>
+</div>
+</div>
+
+
+  <!-- PPT SECTION -->
+  <div class="ppt-wrapper">
+    <section class="deck" id="pptDeck">
+      <div class="slides"></div>
+      <div class="nav-zone nav-left" data-action="prev"></div>
+      <div class="nav-zone nav-right" data-action="next"></div>
+      <div class="nav-btn left" data-action="prev">⟵ Prev</div>
+      <div class="nav-btn right" data-action="next">Next ⟶</div>
+      <div class="timeline"></div>
+    </section>
+  </div>
+<!-- DESIGN PROCESS SECTION -->
+<section class="design-process">
+  <h2 class="section-heading">Design process</h2>
+  <p class="section-text">
+    The design process began with the goal of creating a clock-inspired interface to visually select 
+    time slots for activities throughout the day. The initial approach, shown in below figures 
+    presented a 24-hour circular picker where users could drag a yellow slider to select their 
+    preferred slot.
+  </p>
+
+  <!-- Concept 1 -->
+  <div class="concept">
+    <h3 class="subheading">1. Initial Concept – Full 24-Hour Clock</h3>
+    <div class="concept-images">
+      <div class="img-wrapper animate-slide">
+        <img src="Time slot selector.png" alt="Concept Clock 1">
+      </div>
+      <div class="img-wrapper animate-slide">
+        <img src="Time slot selector-1.png" alt="Concept Clock 2">
+      </div>
+      <div class="img-wrapper animate-slide">
+        <img src="Time slot selector-2.png" alt="Concept Clock 3">
+      </div>
+    </div>
+  </div>
+
+  <p class="section-text tight">
+  <span class="label">Idea:</span> Create a clock-like circular interface where all 24 hours are displayed around the dial.
+</p>
+<p class="section-text tight">
+  <span class="label">Interaction:</span> Users could grab a yellow slider and drag it across the circle to select their preferred slot.
+</p>
+
+
+  <!-- Strengths & Challenges -->
+  <div class="info-blocks">
+    <div class="info animate-slide">
+      <h4 class="subheading">Strengths</h4>
+      <ul>
+        <li>Visually engaging and intuitive (clock metaphor).</li>
+        <li>Users see the entire day at once, making scheduling feel complete.</li>
+      </ul>
+    </div>
+    <div class="info animate-slide">
+      <h4 class="subheading">Challenges</h4>
+      <ul>
+        <li>Cluttered Layout: With 24 slots crammed into one circle, readability suffers.</li>
+        <li>Edge Cases: Selecting slots like 00–01 or 12–13 feels awkward because they sit at transition points.</li>
+        <li>Cognitive Load: Too many options at once can overwhelm the user.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="iteration-section">
+  <h2 class="section-heading">2. Iteration – Dividing the Day into Segments</h2> <!-- add section-heading -->
+
+   <!-- Concept Images -->
+  <div class="concept-images">
+    <div class="img-wrapper animate-slide">
+      <img src="Morning.png" alt="Morning Segment">
+      <p class="img-caption">Morning</p>
+    </div>
+    <div class="img-wrapper animate-slide">
+      <img src="Mid-day.png" alt="Mid-day Segment">
+      <p class="img-caption">Mid-day</p>
+    </div>
+    <div class="img-wrapper animate-slide">
+      <img src="Night.png" alt="Night Segment">
+      <p class="img-caption">Night</p>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <p class="section-text animate-slide"> <!-- add section-text -->
+    To simplify, the day was split into three logical segments: <br>
+    Morning (6 AM – 12 PM) = <span class="label">Yellow</span> <br>
+    Mid-day (12 PM – 6 PM) = <span class="label">Orange</span> <br>
+    Night (6 PM – 12 AM) = <span class="label">Dark Blue</span>
+  </p>
+
+  <!-- Info Blocks -->
+  <div class="info-blocks">
+    <div class="info animate-slide">
+      <h4 class="subheading">Interaction</h4>  <!-- add subheading -->
+      <ul>
+        <li>Users first choose a segment button (Morning / Evening / Night).</li>
+        <li>The clock interface then zooms into that part of the day with color coding.</li>
+        <li>Slots inside that segment are displayed more clearly, and users can pick their slot by dragging the slider.</li>
+      </ul>
+    </div>
+    <div class="info animate-slide">
+      <h4 class="subheading">Benefits</h4> <!-- add subheading -->
+      <ul>
+        <li>Reduced Clutter: Only 6–8 hours visible at once.</li>
+        <li>Color Coding: Provides quick mental mapping (yellow = morning, orange = evening, blue = night).</li>
+        <li>Simpler Selection: Removes confusion around boundary hours like midnight and noon.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Refinement -->
+   
+  <h3 class="subheading refinement-heading animate-slide">Refinement: Subtle Visual Styling</h3> <!-- already with subheading -->
+ <!-- Concept Images -->
+  <div class="concept-images">
+    <div class="img-wrapper animate-slide">
+      <img src="Morning (1).png" alt="Morning Segment">
+      <p class="img-caption">Morning</p>
+    </div>
+    <div class="img-wrapper animate-slide">
+      <img src="Mid-day (1).png" alt="Mid-day Segment">
+      <p class="img-caption">Mid-day</p>
+    </div>
+    <div class="img-wrapper animate-slide">
+      <img src="Night (1).png" alt="Night Segment">
+      <p class="img-caption">Night</p>
+    </div>
+  </div>
+  <p class="section-text animate-slide"> <!-- add section-text -->
+    Refinement with softer color gradients that maintain distinctiveness for each time segment
+    while giving the interface a more modern and less visually aggressive appeal.
+  </p>
+
+
+  <div class="info-blocks">
+    <div class="info animate-slide">
+      <ul>
+        <li>The color scheme was made subtler while preserving clarity—leveraging a transition from bold to pastel tones to foster a sense of calm and approachability for users.</li>
+      </ul>
+    </div>
+    <div class="info animate-slide">
+      <ul>
+        <li>The overall composition was kept clean, with minimal extraneous elements, numerals well-balanced, and slot highlights gentle, further reducing cognitive load without sacrificing usability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="section-text note animate-slide"> <!-- add section-text -->
+    The grey slots which can be seen in all three images are the disabled slots which are already booked.
+  </p>
+</section>
+
+<section class="design-process">
+  <h2 class="section-heading">Adding the date</h2>
+  <!-- Concept 1 -->
+  <div class="concept">
+    <div class="concept-images">
+      <div class="img-wrapper animate-slide">
+        <img src="./images/Date selector.png" alt="Concept Clock 1">
+      </div>
+    </div>
+  </div>
+  <p class="section-text">
+    Instead of showing a full monthly calendar, the interface highlights only the current week. Users can swipe or slide to move to subsequent weeks, creating a more focused and streamlined experience. By surfacing just the immediate days ahead, the design reduces cognitive load and encourages quicker decisions—especially valuable for sports venue users who typically plan short-term outings within the same or following week. This week-by-week flow mirrors their booking habits, making the process more intuitive and efficient.
+  </p>
+
+</section>
+
+
+<section class="design-process">
+  <h2 class="section-heading">Final Design</h2>
+  <!-- Concept 1 -->
+  <div class="concept">
+    <div class="concept-images">
+      <div class="img-wrapper animate-slide">
+        <img src="Final design.png" alt="Concept Clock 1">
+      </div>
+    </div>
+  </div>
+  <p class="section-text">
+    Here’s the final design, now featuring clearly labeled buttons for Morning, Evening, and Night at the top, making it even easier for users to select the part of the day before choosing their time slot. Along with this, the date selection follows a week-view layout that displays the current week by default, allowing users to quickly browse upcoming days with a simple slide. This streamlined addition enhances clarity, guides user flow, and gives the interface a polished, intuitive finishing touch.
+  </p>
+
+</section>
+
+<section class="section">
+    <h2>Key Design Principles & Takeaways</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <img src="simplification.png" alt="Simplification Icon">
+        <h3>1. Simplification/Chunking</h3>
+        <ul>
+          <li>Reduces Cognitive Load: Grouping time slots simplifies options and helps users decide quickly.</li>
+          <li>Less Decision Fatigue: Users choose among broader, more meaningful periods instead of endless slots.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Progressive Disclosure.png" alt="Progressive Disclosure Icon">
+        <h3>2. Progressive Disclosure</h3>
+        <ul>
+          <li>Prioritizes Essential Information: Only relevant options are shown at each step.</li>
+          <li>Reduces Interface Complexity: Users see only what matters after selecting a time period.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Visual hierarchy.png" alt="Visual Hierarchy Icon">
+        <h3>3. Visual Hierarchy & Affordance</h3>
+        <ul>
+          <li>Intuitive Grouping: Circular layout and color coding reinforce segmented periods.</li>
+          <li>Clear Primary Actions: The selector for date/time reduces ambiguity.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Consistency.png" alt="Consistency Icon">
+        <h3>4. Consistency & Predictability</h3>
+        <ul>
+          <li>Uniform Segment Division: Same logic for morning, evening, night.</li>
+          <li>Reinforced Feedback: Highlighting selections boosts confidence.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Accessbility.png" alt="Accessibility Icon">
+        <h3>5. Accessibility & Inclusivity</h3>
+        <ul>
+          <li>Color Contrast & Labeling: Strong contrasts aid visibility for all users.</li>
+          <li>Tap Targets & Ergonomics: Circular buttons are large and easy to use.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Contextual awareness.png" alt="Contextual Awareness Icon">
+        <h3>6. Contextual Awareness</h3>
+        <ul>
+          <li>Week-View Date Selection: Encourages quick planning.</li>
+          <li>Focus on Practical Ranges: Matches real-world activity patterns.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Feedback.png" alt="Feedback Icon">
+        <h3>7. Feedback & Confirmation</h3>
+        <ul>
+          <li>Visual Confirmation: Chosen time/date shown clearly.</li>
+          <li>Minimized Errors: Grouped slots reduce booking mistakes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Mobile Friendly design.png" alt="Mobile-Friendly Icon">
+        <h3>8. Mobile-Friendly Design</h3>
+        <ul>
+          <li>One-Hand Navigation: Radial selectors fit mobile ergonomics.</li>
+          <li>Reduced Scroll: Fewer options per screen improve UX.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <img src="Delght and engagement.png" alt="Delight Icon">
+        <h3>9. Delight & Engagement</h3>
+        <ul>
+          <li>Modern Aesthetic: Circular layout and transitions create sophistication.</li>
+          <li>Enhanced Enjoyment: Playfulness boosts user satisfaction.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+<!-- NEW SECTION -->
+<section class="design-process">
+  <h2 class="section-heading animate-slide">User Testing & Insights</h2>
+
+  <h3 class="subheading animate-slide">1. Testing Setup</h3>
+  <p class="section-text animate-slide">
+    Usability testing sessions were conducted with a diverse group of participants to validate the 
+    circular time selector. Each participant interacted with the prototype across mobile and desktop 
+    environments.
+  </p>
+
+  <div class="concept-images">
+    <div class="img-wrapper animate-slide">
+      <img src="testing-1.png" alt="Testing Session 1">
+    </div>
+    <div class="img-wrapper animate-slide">
+      <img src="testing-2.png" alt="Testing Session 2">
+    </div>
+  </div>
+
+  <h3 class="subheading animate-slide">2. Key Findings</h3>
+  <p class="section-text animate-slide">
+    <span class="label">Positive Feedback:</span> Users found the chunked morning-evening-night 
+    division easier to understand than a 24-hour clock. <br>
+    <span class="label">Challenges:</span> Some first-time users needed brief guidance on how to 
+    drag the time slider.  
+  </p>
+
+  <div class="info-blocks">
+    <div class="info animate-slide">
+      <h4 class="subheading">Strengths</h4>
+      <ul>
+        <li>Fast learning curve – most users understood within 1–2 minutes.</li>
+        <li>Visually engaging, enjoyable interaction.</li>
+      </ul>
+    </div>
+    <div class="info animate-slide">
+      <h4 class="subheading">Areas to Improve</h4>
+      <ul>
+        <li>Provide clearer onboarding hints for new users.</li>
+        <li>Add haptic/visual feedback when slots are selected.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+  <script>
+    (function(){
+      const slidesData = [
+        { layout: "center", text: " ", img: "Hi_There.png" },
+        { layout: "center", text: "So I was designing a web app for booking sports venues something simple and intuitive. Just pick a time, reserve, play. <br>Pretty standard use case, right? But when I got to the date and time selector…and it wasn’t as smooth as I hoped..", img: "PPT_slide2.png" },
+        { layout: "right", text: "Most booking flows follow the same old pattern : First, pick a day from a calendar.<br> Then scroll through a list of time slots 6–7, 7–8, 8–9… on and on. Technically it works. But it’s messy. Cluttered,  Overwhelming. Especially when all you want is a quick window to play", img: "PPT_slide3.png" },
+        { layout: "left", text: "I knew there had to be a better way.So I started looking for inspiration—outside the usual booking platforms. That’s when I came across Airbnb’s vacation duration selector.", img: "PPT_slide4.png" },
+        { layout: "right", text: "If you’ve seen it, you know what I mean. It’s like a circular clock face.You drag a knob, and it creates this smooth arc that shows your stay length. And in the center?  Just one clean line:“4 months.”, “8 months.” It’s functional and feels great to use.", img: "PPT_slide5.png" },
+        { layout: "left", text: "That design really stuck with me. It wasn’t just functional, it felt good to use. Visually clear. Tactile. Simple. ", img: "PPT_slide6.png" },
+        { layout: "right", text: "And I thought:Why can’t booking a sports venue feel like that?.", img: "PPT_slide7.png" },
+        { layout: "left", text: "I reimagined the slot selector into a simple two-step flow. First, you pick a date—kept clean and focused on just the current week. Then, you choose a time, neatly organized into Morning, Evening, or Night sessions.<br>Each session opens into a circular time selector (as shown in the images):<ul> <li>Morning view highlights the early slots, from 6 AM to 12 PM, in a bright yellow gradient.</li><li> Evening view covers the afternoon to early night slots, with a smooth blue gradient.</li><li> Night view shows the late evening slots, with a deep indigo gradient.</li></ul> Within each view, users can visually pick their preferred hour by simply tapping on the circular slot.", img: "PPT_slide8.png" },
+        { layout: "right", text: "The result is a booking flow that feels visual, uncluttered, and effortless—helping players choose their time without the overwhelm of scrolling through endless lists.",text2:"Arriving at this solution wasn’t immediate—it evolved through multiple iterations and discarded concepts. Check Out the design process below.", img: "PPT_slide9.png" },
+        // { layout: "left", text: "Slide 10 with sticker on the left side.", img: "PPT_slide10.png" }
+      ];
+
+      const deck = document.getElementById('pptDeck');
+      const slidesEl = deck.querySelector('.slides');
+      const timelineEl = deck.querySelector('.timeline');
+      let index = 0;
+
+      function buildSlides(){
+  slidesEl.replaceChildren();
+  slidesData.forEach((s, i) => {
+    const slide = document.createElement('div');
+    slide.className = `slide layout-${s.layout}` + (i===0 ? ' active' : '');
+
+    if(s.layout === 'center'){
+      slide.innerHTML = `
+        <img src="${s.img}">
+        <p>${s.text || ''}</p>
+        ${s.text2 ? `<p>${s.text2}</p>` : ''}
+      `;
+    } else {
+      slide.innerHTML = `
+        <img src="${s.img}">
+        <div>
+          <p>${s.text || ''}</p>
+          ${s.text2 ? `<p>${s.text2}</p>` : ''}
+        </div>
+      `;
+    }
+
+    slidesEl.appendChild(slide);
+  });
+}
+
+
+      function buildTimeline(){
+        timelineEl.replaceChildren();
+        slidesData.forEach((_, i) => {
+          const tick = document.createElement('button');
+          tick.className = 'tick' + (i===0 ? ' active' : '');
+          tick.addEventListener('click', () => go(i));
+          timelineEl.appendChild(tick);
+        });
+      }
+
+      function setActive(newIndex){
+        [...slidesEl.children].forEach((s, i) => s.classList.toggle('active', i===newIndex));
+        [...timelineEl.children].forEach((t, i) => t.classList.toggle('active', i===newIndex));
+      }
+
+      function go(newIndex){
+        index = (newIndex + slidesData.length) % slidesData.length;
+        setActive(index);
+      }
+
+      function next(){ go(index+1); }
+      function prev(){ go(index-1); }
+
+      deck.querySelectorAll('[data-action="next"]').forEach(el => el.addEventListener('click', next));
+      deck.querySelectorAll('[data-action="prev"]').forEach(el => el.addEventListener('click', prev));
+
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowRight') next();
+        if(e.key==='ArrowLeft') prev();
+      });
+
+      buildSlides();
+      buildTimeline();
+    })();
+
+    const tryBtn = document.getElementById("tryBtn");
+const timeSlot = document.getElementById("timeSlot");
+tryBtn.addEventListener("click", () => {
+  timeSlot.classList.add("open");
+  tryBtn.style.display = "none";
+  timeSlot.scrollIntoView({ behavior: "smooth" });
+});
+
+
+    /* ---- geometry helpers ---- */
+const cx=160, cy=160, R=118;               // circle geometry
+const stroke=28;
+const selectorColor = "#FFB03A";
+
+function rad(deg){ return deg*Math.PI/180; }
+function polar(r, aDeg){ const a=rad(aDeg); return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; }
+function arcPath(r, a0, a1){ // clockwise arc (handles wrap >360)
+  let s=a0, e=a1; if(e<=s) e+=360;
+  const large = (e - s) > 180 ? 1 : 0;
+  const [x0,y0]=polar(r, s), [x1,y1]=polar(r, e);
+  return `M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`;
+}
+// angle for a clock hour (12 at top = -90°; 3=0°, 6=90°, 9=180°)
+function angleForHour(h){ const hh = (h%12); return hh*30 - 90; }
+
+/* ---- modes/ranges ---- */
+const modes = {
+  morning: { startH:6,  endH:12, arcColor:"#FFE39B",  selector:"#FFB03A" },
+  evening: { startH:12, endH:18, arcColor:"#4FC3F7",  selector:"#FFC73A" },
+  night:   { startH:18, endH:24, arcColor:"#3A48AF",  selector:"#7A7BFF" }
+};
+// compute start/end angles from hours
+function rangeAngles(mode){
+  const s = angleForHour(mode.startH);
+  const e = angleForHour(mode.endH);
+  // ensure arc goes clockwise across boundary if needed
+  return { start:s, end:(e<=s? e+360:e) };
+}
+
+/* ---- DOM refs ---- */
+const svg = document.getElementById('clock');
+const rangeArc = document.getElementById('rangeArc');
+const selector = document.getElementById('selector');
+const labelsG = document.getElementById('labels');
+const timeText = document.getElementById('timeText');
+const tabBtns = document.querySelectorAll('.tabs button');
+
+/* ---- state ---- */
+let modeName = 'morning';
+let mode = modes[modeName];
+let selHour = mode.startH;
+
+/* ---- labels (numbers + dots) ---- */
+function drawLabels(){
+  labelsG.innerHTML = '';
+  for(let h=1; h<=12; h++){
+    const ang = angleForHour(h);
+    const [tx,ty] = polar(R+0, ang);    // slightly outside arc
+    const inMorning = (h>=6 && h<=12);
+    const inEvening = (h==12 || (h>=1 && h<=6));
+    const inNight   = (h>=6 && h<=12); // same positions but styled dark in UI
+
+    let showNumber=false;
+    if(modeName==='morning') showNumber = (h>=6 && h<=12);
+    if(modeName==='evening') showNumber = (h==12 || (h>=1 && h<=6));
+    if(modeName==='night')   showNumber = (h>=6 && h<=12);
+
+    if(showNumber){
+      const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x', tx); t.setAttribute('y', ty+5);
+      t.setAttribute('class','hour');
+      t.setAttribute('text-anchor','middle');
+      t.textContent = h;
+      // tint numbers per mode for visual match
+      if(modeName==='night'){ t.setAttribute('fill','#F2F5FF'); t.setAttribute('opacity','0.9'); }
+      labelsG.appendChild(t);
+    }else{
+      const [dx,dy] = polar(R+0, ang);
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', dx); c.setAttribute('cy', dy);
+      c.setAttribute('r', 2.2);
+      c.setAttribute('class','dot');
+      labelsG.appendChild(c);
+    }
+  }
+}
+
+/* ---- range arc + selector ---- */
+function drawRange(){
+  const {start,end} = rangeAngles(mode);
+  rangeArc.setAttribute('d', arcPath(R, start, end));
+  rangeArc.setAttribute('stroke', mode.arcColor);
+}
+
+function drawSelector(){
+  const step = 30; // 1 hour = 30°
+  const startA = angleForHour(selHour);
+  const endA   = startA + step;
+  selector.setAttribute('d', arcPath(R, startA, endA));
+  selector.setAttribute('stroke', mode.selector);
+  timeText.textContent = `${(selHour%24)}-${(selHour%24)+1 > 12 ? ((selHour%24)+1-12) : (selHour%24)+1}`;
+  // Format center time as plain 1-2, 6-7 etc:
+  const from = ((selHour-1+1)%12)||12; // convert to 12h printable
+  const to   = ((selHour)%12)+1 || 1;
+  timeText.textContent = `${from}-${to}`;
+}
+
+/* ---- hit test & dragging within active range ---- */
+function clientToAngle(evt){
+  const pt = svg.createSVGPoint();
+  pt.x = (evt.touches ? evt.touches[0].clientX : evt.clientX);
+  pt.y = (evt.touches ? evt.touches[0].clientY : evt.clientY);
+  const ctm = svg.getScreenCTM().inverse();
+  const sp  = pt.matrixTransform(ctm);
+  const dx = sp.x - cx, dy = sp.y - cy;
+  let a = Math.atan2(dy, dx) * 180/Math.PI; // 0° at +x
+  return a; // degrees
+}
+// convert absolute angle to nearest hour within current mode
+function angleToHour(a){
+  // we want clock angle base where 12 = -90°
+  // turn 'a' (0 at +x) into clock angle:
+  let clockAngle = a;              // 0 at 3 o'clock
+  // Normalize to [-180, 180)
+  while(clockAngle < -180) clockAngle += 360;
+  while(clockAngle >= 180) clockAngle -= 360;
+
+  // turn to [0..360) with 12 at -90:
+  let deg = clockAngle;
+  // Find hour by nearest 30° tick from -90 baseline
+  let h = Math.round((deg + 90)/30); // integer steps
+  let hour = (h+12) % 12; // 0..11 where 0=12
+  hour = hour === 0 ? 12 : hour;
+
+  // map to 24h in current mode bounds
+  let from = mode.startH, to = mode.endH; // e.g., 6..12, 12..18, 18..24
+  // create list of display hours for current mode in 12h terms:
+  const valid = [];
+  for(let t=from; t<to; t++) valid.push(((t-1)%12)+1);
+  // choose nearest valid hour based on clock label
+  // If hour not in valid, snap to closest along arc direction
+  let nearest = valid.reduce((best,v)=>{
+    const d = Math.abs(v - hour);
+    const wrap = Math.min(d, 12-d);
+    return wrap < best.d ? {h:v,d:wrap} : best;
+  }, {h:valid[0], d:99}).h;
+
+  // convert back to 24h:
+  // find the first t in [from..to) whose 12h equals 'nearest'
+  for(let t=from; t<to; t++){
+    if((((t-1)%12)+1)===nearest) return t;
+  }
+  return from;
+}
+
+let dragging=false;
+function onDown(e){ dragging=true; svg.addEventListener('mousemove', onMove); svg.addEventListener('touchmove', onMove,{passive:false}); }
+function onUp(){ dragging=false; svg.removeEventListener('mousemove', onMove); svg.removeEventListener('touchmove', onMove); }
+function onMove(e){
+  if(!dragging) return;
+  if(e.cancelable) e.preventDefault();
+  const a = clientToAngle(e);
+  const h = angleToHour(a);
+  // keep within range
+  if(h>=mode.startH && h<mode.endH){ selHour = h; drawSelector(); }
+}
+svg.addEventListener('mousedown', onDown);
+svg.addEventListener('touchstart', onDown,{passive:false});
+window.addEventListener('mouseup', onUp);
+window.addEventListener('touchend', onUp);
+
+/* ---- mode switching ---- */
+function setMode(name){
+  modeName = name; mode = modes[name];
+  selHour = mode.startH;
+  // color tweaks to resemble screenshots
+  rangeArc.setAttribute('stroke', mode.arcColor);
+  selector.setAttribute('stroke', mode.selector);
+  drawLabels(); drawRange(); drawSelector();
+}
+tabBtns.forEach(b=>b.addEventListener('click', ()=>setMode(b.dataset.mode)));
+
+/* ---- init ---- */
+setMode('morning');
+/* ---- animate arc clockwise ---- */
+function animateArcAndSelector(fromStart, fromEnd, toStart, toEnd, toHour, color) {
+  const duration = 800; // ms
+  const t0 = performance.now();
+
+  // normalize angles 0–360
+  const norm = a => (a + 360) % 360;
+  fromStart = norm(fromStart);
+  fromEnd   = norm(fromEnd);
+  toStart   = norm(toStart);
+  toEnd     = norm(toEnd);
+
+  // ensure clockwise sweep (if target < current, add 360)
+  if (toStart < fromStart) toStart += 360;
+  if (toEnd   < fromEnd)   toEnd   += 360;
+
+  // selector angle (linked to startHour → selHour mapping)
+  const fromSel = fromStart;
+  const toSel   = toStart + ((toHour - mode.startH) / (mode.endH - mode.startH)) * (toEnd - toStart);
+
+  function frame(t) {
+    const p = Math.min(1, (t - t0) / duration);
+    const ease = 0.5 - 0.5 * Math.cos(p * Math.PI);
+
+    const s = fromStart + (toStart - fromStart) * ease;
+    const e = fromEnd   + (toEnd   - fromEnd)   * ease;
+    const sel = fromSel + (toSel   - fromSel)   * ease;
+
+    // draw arc
+    rangeArc.setAttribute("d", arcPath(R, s, e));
+    rangeArc.setAttribute("stroke", color);
+
+    // draw selector
+    const pos = polar(R, sel);
+    selector.setAttribute("cx", pos.x);
+    selector.setAttribute("cy", pos.y);
+
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---- mode switching ---- */
+function setMode(name){
+  const prev = modeName;
+  modeName = name; 
+  mode = modes[name];
+  selHour = mode.startH;
+
+  drawLabels();
+
+  const prevAngles = rangeAngles(modes[prev]);
+  const nextAngles = rangeAngles(mode);
+
+  // animate clockwise arc + selector
+  animateArcAndSelector(prevAngles.start, prevAngles.end, nextAngles.start, nextAngles.end, selHour, mode.arcColor);
+}
+
+// Slide-up animation on scroll
+const slideElems = document.querySelectorAll('.animate-slide, .section-heading, .section-text, .subheading');
+
+function revealOnScroll() {
+  const triggerBottom = window.innerHeight * 0.85;
+
+  slideElems.forEach(el => {
+    const boxTop = el.getBoundingClientRect().top;
+    if (boxTop < triggerBottom) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+
+  </script>
+
+  </script>
+  <script src="./JS/script.js"></script>
+
+</body>
+</html>

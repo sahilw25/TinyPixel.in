@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pure-SVG Time Selector</title>
+<style>
+  :root {
+    --w: 320px;
+    --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: var(--font);
+    background: #ffffff;
+  }
+  .wrap { display: grid; gap: 16px; }
+  .tabs { display: flex; gap: 12px; justify-content: center; }
+  .tabs button{
+    appearance: none; border: 0; padding: 10px 16px; border-radius: 14px;
+    font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+
+  .tabs button[data-mode="morning"]{ background:#FFEEC2; }
+  .tabs button[data-mode="evening"]{ background:#3daad9; }
+  .tabs button[data-mode="night"]  { background:#354ab5; color:#fff; }
+  svg { width: var(--w); height: var(--w); display:block; }
+  .centerText{ font-weight:600; fill:#111; text-anchor:middle; }
+  .dateText  { font-size:16px; fill:#242424; font-weight:500; }
+  .timeText  { font-size:26px; font-weight:700; }
+  .hour      { font-size:15px; font-weight:700; fill:#1a1a1a; }
+  .dot       { fill:#111; opacity:.8; }
+
+  .tabs button {
+  appearance: none;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tabs button:hover,
+.tabs button:focus {
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+  outline: none; /* remove default browser outline */
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button data-mode="morning">Morning</button>
+    <button data-mode="evening">Evening</button>
+    <button data-mode="night">Night</button>
+  </div>
+
+  <!-- PURE SVG -->
+  <svg id="clock" viewBox="0 0 320 320" aria-label="time selector">
+    <defs>
+      <!-- background donut gradient -->
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"  stop-color="#68B1FF"/>
+        <stop offset="55%" stop-color="#68FAFF"/>
+        <stop offset="100%" stop-color="#40BCFF"/>
+      </linearGradient>
+      <!-- soft white mask to hollow out donut -->
+      <mask id="hole">
+        <rect x="0" y="0" width="320" height="320" fill="white"/>
+        <circle cx="160" cy="160" r="94" fill="black"/>
+      </mask>
+    </defs>
+
+    <!-- 1) back-most gradient donut -->
+    <g mask="url(#hole)">
+      <circle cx="160" cy="160" r="118" fill="none" stroke="url(#bgGrad)" stroke-width="40" />
+    </g>
+
+    <!-- 2) dynamic arc (under selector) -->
+    <path id="rangeArc" fill="none" stroke="#3daad9" stroke-width="40" stroke-linecap="round"/>
+
+    <!-- 3) selector (orange pill) -->
+    <path id="selector" fill="none" stroke="#FFB03A" stroke-width="35" stroke-linecap="round" />
+
+    <!-- hour labels & dots go here -->
+    <g id="labels"></g>
+
+    <!-- center info -->
+    <g class="centerText">
+      <text x="160" y="148" class="dateText">Jul <tspan font-weight="800">17</tspan> Thu</text>
+      <text id="timeText" x="160" y="176" class="timeText">6-7</text>
+      <text x="160" y="120" font-size="22">⚽</text>
+    </g>
+  </svg>
+</div>
+
+<script>
+/* ---- geometry helpers ---- */
+const cx=160, cy=160, R=118;               // circle geometry
+const stroke=28;
+const selectorColor = "#FFB03A";
+
+function rad(deg){ return deg*Math.PI/180; }
+function polar(r, aDeg){ const a=rad(aDeg); return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; }
+function arcPath(r, a0, a1){ // clockwise arc (handles wrap >360)
+  let s=a0, e=a1; if(e<=s) e+=360;
+  const large = (e - s) > 180 ? 1 : 0;
+  const [x0,y0]=polar(r, s), [x1,y1]=polar(r, e);
+  return `M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`;
+}
+// angle for a clock hour (12 at top = -90°; 3=0°, 6=90°, 9=180°)
+function angleForHour(h){ const hh = (h%12); return hh*30 - 90; }
+
+/* ---- modes/ranges ---- */
+const modes = {
+  morning: { startH:6,  endH:12, arcColor:"#FFE39B",  selector:"#FFB03A" },
+  evening: { startH:12, endH:18, arcColor:"#4FC3F7",  selector:"#FFC73A" },
+  night:   { startH:18, endH:24, arcColor:"#3A48AF",  selector:"#7A7BFF" }
+};
+// compute start/end angles from hours
+function rangeAngles(mode){
+  const s = angleForHour(mode.startH);
+  const e = angleForHour(mode.endH);
+  // ensure arc goes clockwise across boundary if needed
+  return { start:s, end:(e<=s? e+360:e) };
+}
+
+/* ---- DOM refs ---- */
+const svg = document.getElementById('clock');
+const rangeArc = document.getElementById('rangeArc');
+const selector = document.getElementById('selector');
+const labelsG = document.getElementById('labels');
+const timeText = document.getElementById('timeText');
+const tabBtns = document.querySelectorAll('.tabs button');
+
+/* ---- state ---- */
+let modeName = 'morning';
+let mode = modes[modeName];
+let selHour = mode.startH;
+
+/* ---- labels (numbers + dots) ---- */
+function drawLabels(){
+  labelsG.innerHTML = '';
+  for(let h=1; h<=12; h++){
+    const ang = angleForHour(h);
+    const [tx,ty] = polar(R+0, ang);    // slightly outside arc
+    const inMorning = (h>=6 && h<=12);
+    const inEvening = (h==12 || (h>=1 && h<=6));
+    const inNight   = (h>=6 && h<=12); // same positions but styled dark in UI
+
+    let showNumber=false;
+    if(modeName==='morning') showNumber = (h>=6 && h<=12);
+    if(modeName==='evening') showNumber = (h==12 || (h>=1 && h<=6));
+    if(modeName==='night')   showNumber = (h>=6 && h<=12);
+
+    if(showNumber){
+      const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x', tx); t.setAttribute('y', ty+5);
+      t.setAttribute('class','hour');
+      t.setAttribute('text-anchor','middle');
+      t.textContent = h;
+      // tint numbers per mode for visual match
+      if(modeName==='night'){ t.setAttribute('fill','#F2F5FF'); t.setAttribute('opacity','0.9'); }
+      labelsG.appendChild(t);
+    }else{
+      const [dx,dy] = polar(R+0, ang);
+      const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', dx); c.setAttribute('cy', dy);
+      c.setAttribute('r', 2.2);
+      c.setAttribute('class','dot');
+      labelsG.appendChild(c);
+    }
+  }
+}
+
+/* ---- range arc + selector ---- */
+function drawRange(){
+  const {start,end} = rangeAngles(mode);
+  rangeArc.setAttribute('d', arcPath(R, start, end));
+  rangeArc.setAttribute('stroke', mode.arcColor);
+}
+
+function drawSelector(){
+  const step = 30; // 1 hour = 30°
+  const startA = angleForHour(selHour);
+  const endA   = startA + step;
+  selector.setAttribute('d', arcPath(R, startA, endA));
+  selector.setAttribute('stroke', mode.selector);
+  timeText.textContent = `${(selHour%24)}-${(selHour%24)+1 > 12 ? ((selHour%24)+1-12) : (selHour%24)+1}`;
+  // Format center time as plain 1-2, 6-7 etc:
+  const from = ((selHour-1+1)%12)||12; // convert to 12h printable
+  const to   = ((selHour)%12)+1 || 1;
+  timeText.textContent = `${from}-${to}`;
+}
+
+/* ---- hit test & dragging within active range ---- */
+function clientToAngle(evt){
+  const pt = svg.createSVGPoint();
+  pt.x = (evt.touches ? evt.touches[0].clientX : evt.clientX);
+  pt.y = (evt.touches ? evt.touches[0].clientY : evt.clientY);
+  const ctm = svg.getScreenCTM().inverse();
+  const sp  = pt.matrixTransform(ctm);
+  const dx = sp.x - cx, dy = sp.y - cy;
+  let a = Math.atan2(dy, dx) * 180/Math.PI; // 0° at +x
+  return a; // degrees
+}
+// convert absolute angle to nearest hour within current mode
+function angleToHour(a){
+  // we want clock angle base where 12 = -90°
+  // turn 'a' (0 at +x) into clock angle:
+  let clockAngle = a;              // 0 at 3 o'clock
+  // Normalize to [-180, 180)
+  while(clockAngle < -180) clockAngle += 360;
+  while(clockAngle >= 180) clockAngle -= 360;
+
+  // turn to [0..360) with 12 at -90:
+  let deg = clockAngle;
+  // Find hour by nearest 30° tick from -90 baseline
+  let h = Math.round((deg + 90)/30); // integer steps
+  let hour = (h+12) % 12; // 0..11 where 0=12
+  hour = hour === 0 ? 12 : hour;
+
+  // map to 24h in current mode bounds
+  let from = mode.startH, to = mode.endH; // e.g., 6..12, 12..18, 18..24
+  // create list of display hours for current mode in 12h terms:
+  const valid = [];
+  for(let t=from; t<to; t++) valid.push(((t-1)%12)+1);
+  // choose nearest valid hour based on clock label
+  // If hour not in valid, snap to closest along arc direction
+  let nearest = valid.reduce((best,v)=>{
+    const d = Math.abs(v - hour);
+    const wrap = Math.min(d, 12-d);
+    return wrap < best.d ? {h:v,d:wrap} : best;
+  }, {h:valid[0], d:99}).h;
+
+  // convert back to 24h:
+  // find the first t in [from..to) whose 12h equals 'nearest'
+  for(let t=from; t<to; t++){
+    if((((t-1)%12)+1)===nearest) return t;
+  }
+  return from;
+}
+
+let dragging=false;
+function onDown(e){ dragging=true; svg.addEventListener('mousemove', onMove); svg.addEventListener('touchmove', onMove,{passive:false}); }
+function onUp(){ dragging=false; svg.removeEventListener('mousemove', onMove); svg.removeEventListener('touchmove', onMove); }
+function onMove(e){
+  if(!dragging) return;
+  if(e.cancelable) e.preventDefault();
+  const a = clientToAngle(e);
+  const h = angleToHour(a);
+  // keep within range
+  if(h>=mode.startH && h<mode.endH){ selHour = h; drawSelector(); }
+}
+svg.addEventListener('mousedown', onDown);
+svg.addEventListener('touchstart', onDown,{passive:false});
+window.addEventListener('mouseup', onUp);
+window.addEventListener('touchend', onUp);
+
+/* ---- mode switching ---- */
+function setMode(name){
+  modeName = name; mode = modes[name];
+  selHour = mode.startH;
+  // color tweaks to resemble screenshots
+  rangeArc.setAttribute('stroke', mode.arcColor);
+  selector.setAttribute('stroke', mode.selector);
+  drawLabels(); drawRange(); drawSelector();
+}
+tabBtns.forEach(b=>b.addEventListener('click', ()=>setMode(b.dataset.mode)));
+
+/* ---- init ---- */
+setMode('morning');
+/* ---- animate arc clockwise ---- */
+function animateArcAndSelector(fromStart, fromEnd, toStart, toEnd, toHour, color) {
+  const duration = 800; // ms
+  const t0 = performance.now();
+
+  // normalize angles 0–360
+  const norm = a => (a + 360) % 360;
+  fromStart = norm(fromStart);
+  fromEnd   = norm(fromEnd);
+  toStart   = norm(toStart);
+  toEnd     = norm(toEnd);
+
+  // ensure clockwise sweep (if target < current, add 360)
+  if (toStart < fromStart) toStart += 360;
+  if (toEnd   < fromEnd)   toEnd   += 360;
+
+  // selector angle (linked to startHour → selHour mapping)
+  const fromSel = fromStart;
+  const toSel   = toStart + ((toHour - mode.startH) / (mode.endH - mode.startH)) * (toEnd - toStart);
+
+  function frame(t) {
+    const p = Math.min(1, (t - t0) / duration);
+    const ease = 0.5 - 0.5 * Math.cos(p * Math.PI);
+
+    const s = fromStart + (toStart - fromStart) * ease;
+    const e = fromEnd   + (toEnd   - fromEnd)   * ease;
+    const sel = fromSel + (toSel   - fromSel)   * ease;
+
+    // draw arc
+    rangeArc.setAttribute("d", arcPath(R, s, e));
+    rangeArc.setAttribute("stroke", color);
+
+    // draw selector
+    const pos = polar(R, sel);
+    selector.setAttribute("cx", pos.x);
+    selector.setAttribute("cy", pos.y);
+
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---- mode switching ---- */
+function setMode(name){
+  const prev = modeName;
+  modeName = name; 
+  mode = modes[name];
+  selHour = mode.startH;
+
+  drawLabels();
+
+  const prevAngles = rangeAngles(modes[prev]);
+  const nextAngles = rangeAngles(mode);
+
+  // animate clockwise arc + selector
+  animateArcAndSelector(prevAngles.start, prevAngles.end, nextAngles.start, nextAngles.end, selHour, mode.arcColor);
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tinypixel</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
+  />
+
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+  <!-- Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<!-- EmailJS -->
+  <script type="module">
+  import * as emailjs from 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+
+  window.emailjs = emailjs;
+</script>
+</head>
+<body>
+
+  <!-- Navbar Starts -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container-fluid px-4">
+
+      <!-- Logo -->
+      <div class="logo">
+        <!-- Your SVG Logo -->
+        <!-- <svg width="30" height="50" viewBox="0 0 1236 1920" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
+        <img src="images/Logo final.svg" alt="">
+      </div>
+
+      <!-- Hamburger Icon -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-links d-none d-md-flex mx-auto">
+        <ul class="navbar-nav gap-4" style="font-size: 1.1rem">
+          <li class="nav-item">
+            <a href="#" class="nav-link active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="Pages/portfolio.html" class="nav-link">Portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a href="Pages/Casestudy.html" class="nav-link">Case Studies</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Desktop Contact Button -->
+      <a href="./Pages/contact.html" class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</a>
+      <!-- <button class="c-btn ms-4 py-2 px-4 rounded-pill d-none d-md-block">Contact</button> -->
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="./tiny.html" class="nav-link active">Home</a>
+      <a href="./Pages/portfolio.html">Portfolio</a>
+      <a href="./Pages/Casestudy.html">Case Studies</a>
+      <a href="./Pages/contact.html">Contact</a>
+    </div>
+  </nav>
+  <!-- Navbar Ends -->
+
+  <!-- Welcome Section -->
+<section class="welcome">
+  <div class="welcome-left">
+  <h1 class="brand-name">Tiny Pixel</h1>
+  <p class="brand-tagline">Tiny details, Infinite possibilities</p>
+
+  <div class="lottie-wrapper">
+    <lottie-player
+      src="https://lottie.host/2bb00282-e36a-4857-975f-a20bc041f6b3/neiY2w5r5P.json"
+      background="transparent"
+      speed="1"
+      style="width: 200px; height: 200px"
+      autoplay
+    ></lottie-player>
+  </div>
+</div>
+
+  <div class="welcome-right">
+    <h2 class="welcome-heading">
+      We craft engaging <br />
+      digital experiences
+    </h2>
+    <p class="welcome-subtext">
+      Crafting clean, intuitive interfaces that power the future of tech.
+    </p>
+    <!-- pop up overlay -->
+      <a class="open-popup" onclick="openPopup()">Get in Touch</a>
+
+      <div class="popup-overlay" id="popup">
+        <div class="popup">
+          <div class="info">
+            <h2>Get in Touch</h2>
+            <p>sahil@tinypixel.in</p>
+            <p>+919403094516</p>
+          </div>
+          <form onsubmit="sendEmail(event)">
+            <input type="text" name="name" placeholder="Name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="text" name="services" placeholder="Services" required />
+            <textarea name="details" rows="5" placeholder="Project Details (optional)"></textarea>
+            <button type="submit" class="submit-btn">Submit</button>
+          </form>
+          <span onclick="closePopup()" style="position:absolute; top:20px; right:20px; font-size:24px; cursor:pointer;">×</span>
+
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- what we do best -->
+<section class="what-we-do">
+  <h2 class="section-title">What We Do Best</h2>
+
+  <!-- First Row: 3 cards -->
+  <div class="services-row">
+    <div class="service-card">
+      <div class="service-icon">
+        <!-- UI Design Icon -->
+         <img src="images/UI_design.svg" alt="">
+      </div>
+      <h3 class="service-title">UI Design</h3>
+      <p class="service-desc">
+        Creating visually engaging, intuitive, and accessible user interfaces for web and mobile platforms.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="images/tabler_ux-circle.svg" alt="">
+      </div>
+      <h3 class="service-title">UX Design</h3>
+      <p class="service-desc">
+        Crafting seamless and thoughtful user experiences through research, wireframes, prototypes, and testing.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="images/web_design.svg" alt="">
+      </div>
+      <h3 class="service-title">Web Design</h3>
+      <p class="service-desc">
+        Designing responsive and aesthetic websites that combine functionality and form.
+      </p>
+    </div>
+  </div>
+
+  <!-- Second Row: 2 centered cards -->
+  <div class="services-row center-row">
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="images/research.svg" alt="">
+      </div>
+      <h3 class="service-title">User Research & Testing</h3>
+      <p class="service-desc">
+        Gaining insights from real users to guide design decisions and validate concepts.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <img src="images/wireframe.svg" alt="">
+
+      </div>
+      <h3 class="service-title">Wireframing & Prototyping</h3>
+      <p class="service-desc">
+        Rapid ideation and validation of ideas through low- and high-fidelity prototypes.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- what we do best ends -->
+
+
+<!-- ----------------------------- -->
+          <!-- Our works -->
+<!-- -------------------------------- -->
+
+<section class="works-section" style="background: linear-gradient(to bottom, #EBF3F5, #F5F5F5, #F7F6F2, #FFF9E7);">
+    <h2 class="works-heading">Our Works</h2>
+    
+    <div class="card-container">
+      <div class="work-card animate-up">
+        <div class="work-image"><img src="./images/pLAY SPOT POSTER.png" alt="Work image"></div>
+        <h3 class="work-title">PlaySpot</h3>
+        <p class="work-desc">Book sports turf instantly online.</p>
+        <button class="work-btn" onclick="window.location.href='./Playspotcasestudy.html'">Learn more</button>
+      </div>
+      <div class="work-card animate-up">
+        <div class="work-image"><img src="./images/timeselector case_study poster (1).png" alt="Work image"></div>
+        <h3 class="work-title">Time slot selector</h3>
+        <p class="work-desc">UI redesigned of time and date selector</p>
+        <button class="work-btn" onclick="window.location.href='./casestudyandPPT.html'">Learn more</button>
+      </div>
+      <div class="work-card animate-up">
+        <div class="work-image"></div>
+        <h3 class="work-title">PlaySpot</h3>
+        <p class="work-desc">Book sports turf instantly online.</p>
+        <button class="work-btn" onclick="window.location.href='./Playspotcasestudy.html'">Learn more</button>
+      </div>
+      <div class="work-card animate-up">
+        <div class="work-image"></div>
+        <h3 class="work-title">PlaySpot</h3>
+        <p class="work-desc">Book sports turf instantly online.</p>
+        <button class="work-btn">Learn more</button>
+      </div>
+      <div class="work-card animate-up">
+        <div class="work-image"></div>
+        <h3 class="work-title">PlaySpot</h3>
+        <p class="work-desc">Book sports turf instantly online.</p>
+        <button class="work-btn">Learn more</button>
+      </div>
+    </div>
+
+    <br />
+    <a href="Pages/portfolio.html" class="view-all-btn">View All ➝</a>
+  </section>
+<!-- our works ends -->
+
+<!-- ============================== 
+ servecies section
+ ===============================-->
+<section class="section">
+  <h2 class="heading">Our Services</h2>
+  <p class="services-description">
+    We are a creative agency specializing in UX/UI and brand design, blending innovation with attention to detail.
+    Driven by a love for design and technology, we transform bold ideas into seamless, visually stunning digital experiences.
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3>Website & Mobile Design</h3>
+      <p>Let’s design fun and engaging apps based on standard design processes validated by research and testing.</p>
+      <a class="btn" href="web_design.html">Learn more</a>
+    </div>
+    <div class="card">
+      <h3>Product & Enterprise Design</h3>
+      <p>Partner with us to design your products in a consistent, compelling manner across customer touchpoints to drive engagement.</p>
+      <a class="btn" href="Product_design.html">Learn more</a>
+    </div>
+  </div>
+</section>
+
+
+ <!-- serveices ends -->
+
+
+  <!-- ===============================
+   Start your project with US
+  ===================================-->
+<section class="vision-section">
+  <div class="radial-ellipse"></div>
+
+  <!-- Blue Top Right SVG -->
+  <div class="svg svg-blue">
+      <img src="images/falling plates - Copy.svg" alt="">
+
+  </div>
+
+  <!-- Green Bottom Left SVG -->
+  <div class="svg svg-green">
+    <img src="images/Green plates - Copy.svg" alt="">
+  </div>
+
+  <!-- Pink Bottom Right SVG -->
+  <div class="svg svg-pink">
+   <img src="images/Pink Blades - Copy.svg" alt=""> 
+  </div>
+
+  <div class="vision-container">
+    <h2>Shape Your Vision with Us</h2>
+    <p>
+      Whether you're building from scratch or refreshing your brand—<br />
+      our team is ready to turn your vision into impact.
+    </p>
+    <a href="./Pages/contact.html"><button class="vision-btn">Kickstart Your Project</button></a>
+  </div>
+</section>
+
+
+  <!-- Start your Project with US ends-->
+
+<!-- ================================
+              FAQ section 
+    ==================================-->
+
+  <section class="faq-section">
+    <h2 class="faq-heading">FAQ’s</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">Do you only focus on design, or do you also work on development?</button>
+        <div class="faq-answer">
+          <p>I enjoy both! While I focus strongly on UX/UI and case study documentation, I also have hands-on experience in web development and QA testing, bridging the gap between design and execution.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What kind of projects do we work on?</button>
+        <div class="faq-answer">
+          <p>UX/UI design, case studies, web development, etc.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Which tools and technologies do we use?</button>
+        <div class="faq-answer">
+          <p>Figma, Framer, HTML, CSS, JavaScript, , SQL, etc.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How can I contact you?</button>
+        <div class="faq-answer">
+          <p>Drop an email or a “Hi” on WhatsApp—either one gets a thumbs up!, check the footer for details</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===========================
+             Footer Starts 
+  =================================-->
+  <footer>
+    <div class="footer-logo">
+      <svg width="30" height="50" viewBox="0 0 1236 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M297.313 1343.28C459.537 1343.28 591.045 1472.39 591.045 1631.64C591.045 1790.9 459.537 1920 297.313 1920C135.09 1920 3.58203 1790.9 3.58203 1631.64C3.5822 1472.39 135.09 1343.28 297.313 1343.28ZM297.313 1444.21C191.868 1444.21 106.388 1528.13 106.388 1631.64C106.388 1735.16 191.868 1819.08 297.313 1819.08C402.759 1819.08 488.238 1735.16 488.238 1631.64C488.238 1528.13 402.758 1444.21 297.313 1444.21ZM1184.41 0C1212.8 0.000406294 1235.82 23.0186 1235.82 51.4131V958.567L1235.82 960.476C1234.79 1122.61 1103.03 1253.73 940.657 1253.73H717.683L717.018 1253.73C689.15 1253.37 666.626 1230.85 666.273 1202.98L666.269 1202.32V51.4141L666.273 50.749C666.629 22.6604 689.51 0 717.683 0H1184.41ZM297.313 677.015C459.537 677.015 591.045 806.117 591.045 965.373C591.045 1124.63 459.537 1253.73 297.313 1253.73C135.09 1253.73 3.58227 1124.63 3.58203 965.373C3.58203 806.117 135.09 677.015 297.313 677.015ZM297.313 777.939C191.868 777.939 106.388 861.857 106.388 965.373C106.388 1068.89 191.868 1152.81 297.313 1152.81C402.758 1152.81 488.238 1068.89 488.238 965.373C488.238 861.857 402.759 777.94 297.313 777.939ZM809.553 1110.45H940.657C1024.54 1110.45 1092.54 1042.45 1092.54 958.567V143.283H809.553V1110.45ZM288.358 0C447.614 0.000134407 576.717 131.508 576.717 293.731C576.717 455.955 447.614 587.463 288.358 587.463C129.103 587.463 4.85871e-05 455.955 0 293.731C0 131.508 129.103 0 288.358 0ZM288.358 102.806C184.842 102.806 100.926 188.286 100.926 293.731C100.926 399.177 184.842 484.656 288.358 484.656C391.875 484.656 475.791 399.176 475.791 293.731C475.791 188.286 391.875 102.806 288.358 102.806Z" fill="white"/>
+      </svg>
+
+    </div>
+
+    <h2 class="footer-heading">Contact</h2>
+    <div class="footer-contact">
+      <p>sahil@tinypixel.in</p>
+      <p>+919403094516</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="https://www.instagram.com/tinypixel.in/#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-whatsapp"></i></a>
+      <a href="#"><i class="bi bi-dribbble"></i></a>
+    </div>
+
+    <div class="footer-bottom container px-4">
+      <div>2025 © All Copy Rights Reserved</div>
+      <div>2025 © tinypixel.in</div>
+    </div>
+  </footer>
+  <!-- Footer Ends -->
+
+  <!-- Scripts -->
+   <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "GWgrSlvYxmgBFf-6L",
+      });
+   })();
+</script>
+
+  <script type="module">
+    function sendEmail(e) {
+  e.preventDefault();
+
+  const form = e.target;
+
+  const templateParams = {
+    name: form.name.value,
+    email: form.email.value,
+    services: form.services.value,
+    details: form.details.value,
+  };
+
+  emailjs
+    .send("service_e24u8xg", "template_pisdalc", templateParams)
+    .then((response) => {
+      alert("Message sent successfully!");
+      console.log("SUCCESS!", response.status, response.text);
+    })
+    .catch((error) => {
+      alert("Failed to send message.");
+      console.error("EmailJS error:", error);
+    });
+}
+  </script>
+  <script src="JS/script.js"></script>
+</body>
+</html>
